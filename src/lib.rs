@@ -57,7 +57,7 @@ fn idle_minutes(config: &Value) -> i64 {
         .unwrap_or(60)
 }
 
-/// Refreshes the queue from the store. Returns how many carts are waiting.
+/// Refreshes the queue from the store. Returns how many customers are waiting.
 fn scan(config: &Value, now: &str) -> Result<usize, String> {
     let ask = json!({ "idle_minutes": idle_minutes(config), "limit": PAGE }).to_string();
     let reply = parse(unsafe { read_carts(ask) }.map_err(|e| e.to_string())?);
@@ -69,6 +69,11 @@ fn scan(config: &Value, now: &str) -> Result<usize, String> {
     for cart in &carts {
         let Some(customer_id) = cart["customer"]["id"].as_str() else { continue };
         let k = key(customer_id);
+        // The core lists the newest activity first, so the first cart of a customer is the one
+        // to keep. A customer can hold more than one cart.
+        if seen.contains(&k) {
+            continue;
+        }
         let before = get(&k);
         let same = before["last_activity_at"] == cart["last_activity_at"];
         let status = if same { before["status"].as_str().unwrap_or("new") } else { "new" };
@@ -95,7 +100,7 @@ fn scan(config: &Value, now: &str) -> Result<usize, String> {
             }
         }
     }
-    Ok(carts.len())
+    Ok(seen.len())
 }
 
 #[plugin_fn]
