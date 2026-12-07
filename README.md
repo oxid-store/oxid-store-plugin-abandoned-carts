@@ -34,5 +34,7 @@ Detalhes da fila e do webhook em [AGENTS.md](AGENTS.md), que também vai dentro 
 
 ## Privacidade
 
+**Atenção:** "aceitou marketing" aqui é a escolha de cookies do navegador, ligada à conta do cliente. Isso **não** é permissão para contatá-lo. Quem usa a fila para enviar mensagens precisa de base legal própria. A opção de marketing na conta do cliente está no roadmap do núcleo.
+
 Os dados da fila ficam só neste plugin. Saem quando o cliente compra, esvazia o carrinho, retira o
 consentimento de marketing ou é apagado da loja.

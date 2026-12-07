@@ -10,6 +10,10 @@ Plugin OxidStore do tipo `integration`. Mantém uma fila de carrinhos abandonado
 - A entrada sai da fila quando o cliente compra, esvazia o carrinho, retira o consentimento ou é
   apagado da loja (evento `customer.deleted`).
 
+## Aviso
+
+A fila usa a escolha de cookies ligada à conta, que não equivale a permissão para contato. Quem envia mensagens precisa de base legal própria.
+
 ## Webhook
 
 `POST /api/v1/webhooks/plugins/abandoned-carts` com o cabeçalho `x-abandoned-secret`. Sem ele, `401`.
